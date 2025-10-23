@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Ms. Daniyan</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(to bottom, #ffffff, #ffc0cb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .password-screen, .card-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: opacity 1s ease;
+  }
+
+  .password-screen {
+    background: linear-gradient(to bottom, #fff, #ffc0cb);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5vw;
+  }
+
+  .password-screen h2 {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    margin-bottom: 1.5em;
+    color: #d63384;
+  }
+
+  .password-screen input {
+    padding: 0.8em 1em;
+    border: 2px solid pink;
+    border-radius: 8px;
+    outline: none;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    max-width: 80%;
+    width: 300px;
+  }
+
+  .password-screen button {
+    margin-top: 15px;
+    background: pink;
+    border: none;
+    padding: 0.8em 1.5em;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    transition: background 0.3s ease;
+  }
+
+  .password-screen button:hover {
+    background: #ff99bb;
+  }
+
+  .card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .show {
+    opacity: 1 !important;
+    pointer-events: all;
+  }
+
+  /* Card */
+  .card {
+    width: 90%;
+    max-width: 350px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    perspective: 1000px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s ease-in-out;
+  }
+
+  .card.open .card-inner {
+    transform: rotateX(180deg);
+  }
+
+  .card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+  }
+
+  .card-front {
+    background: #ffb6c1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+    font-size: clamp(1rem, 2.8vw, 1.3rem);
+    color: #333;
+    text-align: center;
+    padding: 1em;
+  }
+
+  .card-back {
+    background: #ffe4ec;
+    transform: rotateX(180deg);
+    padding: 20px;
+    color: #333;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    overflow-y: auto;
+    line-height: 1.5;
+  }
+
+  /* Floating emoji (gentle, one at a time) */
+  .emoji {
+    position: absolute;
+    font-size: clamp(28px, 4vw, 36px);
+    opacity: 0.9;
+    animation: floatUp 8s ease-in-out infinite;
+  }
+
+  .emoji.flower {
+    left: 30%;
+    animation-delay: 0s;
+  }
+
+  .emoji.heart {
+    right: 30%;
+    animation-delay: 4s;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(100vh) scale(0.6);
+      opacity: 0;
+    }
+    20% { opacity: 1; }
+    50% { transform: translateY(40vh) scale(1.1) rotate(20deg); }
+    80% { opacity: 1; }
+    100% {
+      transform: translateY(-20vh) scale(0.9) rotate(-20deg);
+      opacity: 0;
+    }
+  }
+
+  .scroll-comment {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #d63384;
+    
+  }
+
+  .scroll-comment span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll 15s linear infinite;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-100%); }
+  }
+
+  /* Extra small screens */
+  @media (max-width: 400px) {
+    .password-screen input,
+    .password-screen button {
+      width: 90%;
+    }
+
+    .card-back {
+      padding: 10px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="password-screen">
+  <h2>Enter Passcode to View</h2>
+  <input type="password" id="passInput" placeholder="Enter passcode">
+  <button onclick="checkPass()">Submit</button>
+</div>
+
+<div class="card-wrapper">
+  <div class="card" id="card" onclick="openCard()">
+    <div class="card-inner">
+      <div class="card-front">
+        <p>Happy Birthday Ms. Daniyan 🎉</p>
+        <small>Click to open</small>
+      </div>
+      <div class="card-back">
+        <h3>I think it’s story time…</h3>
+        <p>
+          The first day I met you, you smiled at me and I thought—who is she, why is she smiling?  
+          Then I got to know that’s just your nature. You’ve got such a lovely character.  
+          You made me believe in myself, and you’re my mentor—though you might not even know it.  
+          <br><br>Happy Birthday Ms. Mary Daniyan 🌸  
+          Wishing you joy that grows deeper each year, peace that lingers after every smile,  
+          and a life that feels as soft as this moment.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="emoji flower">🌸</div>
+  <div class="emoji heart">💖</div>
+
+  <div class="scroll-comment">
+    <span>💖 Lara: Loves you 💖 </span>
+  </div>
+</div>
+
+<script>
+  function checkPass() {
+    const input = document.getElementById('passInput').value.trim();
+    if (input === "October 23") {
+      document.querySelector('.password-screen').style.opacity = "0";
+      setTimeout(() => {
+        document.querySelector('.password-screen').style.display = "none";
+        document.querySelector('.card-wrapper').classList.add('show');
+      }, 1000);
+    } else {
+      alert("Wrong passcode 😅");
+    }
+  }
+
+  function openCard() {
+    document.getElementById('card').classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
